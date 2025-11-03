@@ -1,0 +1,33 @@
+sse:
+  push:
+    enabled: true
+    endpoint:
+      path: /sse/events
+      auto-register: true
+      custom-headers: {}
+    heartbeat:
+      enabled: true
+      interval: 30s
+      event-name: heartbeat
+      payload: ping
+    timeout:
+      connection: 30m
+      send-message: 5s
+      async-completion: 10s
+    scaling:
+      max-connections: 10000
+      scheduler-core-pool-size: 4
+      executor-core-pool-size: 8
+      executor-max-pool-size: 32
+      executor-queue-capacity: 1000
+      use-virtual-threads: true
+    redis:
+      enabled: false
+      topic: sse:events
+      sync-connection-registry: false
+    jwt:
+      enabled: false
+      extraction-strategy: header
+      header-name: Authorization
+      query-param-name: token
+      cookie-name: jwt_token
