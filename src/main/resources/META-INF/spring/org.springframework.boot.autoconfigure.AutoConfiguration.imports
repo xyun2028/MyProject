@@ -1,1 +1,2 @@
 com.example.sse.jwt.config.SseJwtAutoConfiguration
+com.example.sse.redis.config.RedisMessagingAutoConfiguration
