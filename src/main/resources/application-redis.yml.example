@@ -1,0 +1,38 @@
+# Redis Messaging Configuration Example
+
+sse:
+  redis:
+    # Enable Redis messaging support
+    enabled: true
+    
+    # Redis connection URI (standalone mode)
+    uri: redis://localhost:6379
+    
+    # Redis cluster configuration (optional)
+    cluster:
+      enabled: false
+      nodes:
+        - redis://localhost:7000
+        - redis://localhost:7001
+        - redis://localhost:7002
+    
+    # Key prefix for Redis keys
+    key-prefix: sse
+    
+    # Offline message persistence settings
+    messaging:
+      # Time-to-live for offline messages
+      ttl: 7d
+      # Maximum number of messages to keep per user
+      max-messages-per-user: 1000
+    
+    # Pub/Sub configuration for multi-instance synchronization
+    pub-sub:
+      # Enable Pub/Sub for cross-instance messaging
+      enabled: true
+      # Topic name for message distribution
+      topic-name: sse-messages
+      # Maximum number of retry attempts for publishing
+      max-retries: 3
+      # Backoff duration between retry attempts
+      retry-backoff: 100ms

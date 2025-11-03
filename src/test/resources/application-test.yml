@@ -1,0 +1,7 @@
+sse:
+  jwt:
+    enabled: false
+
+logging:
+  level:
+    com.example.sse.jwt: DEBUG

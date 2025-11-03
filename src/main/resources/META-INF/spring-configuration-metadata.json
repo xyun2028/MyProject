@@ -1,0 +1,120 @@
+{
+  "groups": [
+    {
+      "name": "sse.jwt",
+      "type": "com.example.sse.jwt.config.SseJwtProperties",
+      "sourceType": "com.example.sse.jwt.config.SseJwtProperties"
+    },
+    {
+      "name": "sse.redis",
+      "type": "com.example.sse.redis.config.RedisMessagingProperties",
+      "sourceType": "com.example.sse.redis.config.RedisMessagingProperties"
+    }
+  ],
+  "properties": [
+    {
+      "name": "sse.jwt.enabled",
+      "type": "java.lang.Boolean",
+      "description": "Enable or disable JWT authentication for SSE.",
+      "defaultValue": false
+    },
+    {
+      "name": "sse.jwt.secret",
+      "type": "java.lang.String",
+      "description": "Secret key for HMAC-based JWT validation (HS256, HS384, HS512)."
+    },
+    {
+      "name": "sse.jwt.public-key",
+      "type": "java.lang.String",
+      "description": "Public key for RSA-based JWT validation (RS256, RS384, RS512)."
+    },
+    {
+      "name": "sse.jwt.accepted-algorithms",
+      "type": "java.util.List",
+      "description": "List of accepted JWT algorithms. If empty, all algorithms are accepted.",
+      "defaultValue": []
+    },
+    {
+      "name": "sse.jwt.user-id-claim",
+      "type": "java.lang.String",
+      "description": "JWT claim name to extract user ID from.",
+      "defaultValue": "sub"
+    },
+    {
+      "name": "sse.jwt.header-name",
+      "type": "java.lang.String",
+      "description": "HTTP header name containing the JWT token.",
+      "defaultValue": "Authorization"
+    },
+    {
+      "name": "sse.jwt.header-prefix",
+      "type": "java.lang.String",
+      "description": "Prefix before the JWT token in the header (e.g., 'Bearer ').",
+      "defaultValue": "Bearer "
+    },
+    {
+      "name": "sse.redis.enabled",
+      "type": "java.lang.Boolean",
+      "description": "Enable or disable Redis messaging support.",
+      "defaultValue": false
+    },
+    {
+      "name": "sse.redis.uri",
+      "type": "java.lang.String",
+      "description": "Redis connection URI (e.g., redis://localhost:6379)."
+    },
+    {
+      "name": "sse.redis.cluster.enabled",
+      "type": "java.lang.Boolean",
+      "description": "Enable Redis cluster mode.",
+      "defaultValue": false
+    },
+    {
+      "name": "sse.redis.cluster.nodes",
+      "type": "java.lang.String[]",
+      "description": "Redis cluster nodes."
+    },
+    {
+      "name": "sse.redis.key-prefix",
+      "type": "java.lang.String",
+      "description": "Prefix for Redis keys.",
+      "defaultValue": "sse"
+    },
+    {
+      "name": "sse.redis.messaging.ttl",
+      "type": "java.time.Duration",
+      "description": "TTL for offline messages.",
+      "defaultValue": "7d"
+    },
+    {
+      "name": "sse.redis.messaging.max-messages-per-user",
+      "type": "java.lang.Integer",
+      "description": "Maximum number of offline messages per user.",
+      "defaultValue": 1000
+    },
+    {
+      "name": "sse.redis.pub-sub.enabled",
+      "type": "java.lang.Boolean",
+      "description": "Enable Redis Pub/Sub for multi-instance synchronization.",
+      "defaultValue": false
+    },
+    {
+      "name": "sse.redis.pub-sub.topic-name",
+      "type": "java.lang.String",
+      "description": "Redis Pub/Sub topic name.",
+      "defaultValue": "sse-messages"
+    },
+    {
+      "name": "sse.redis.pub-sub.max-retries",
+      "type": "java.lang.Integer",
+      "description": "Maximum number of publish retries.",
+      "defaultValue": 3
+    },
+    {
+      "name": "sse.redis.pub-sub.retry-backoff",
+      "type": "java.time.Duration",
+      "description": "Backoff duration between retries.",
+      "defaultValue": "100ms"
+    }
+  ]
+}
