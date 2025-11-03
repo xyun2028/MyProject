@@ -1,0 +1,39 @@
+realtime:
+  messaging:
+    enabled: true
+    websocket:
+      endpoint: /ws/messages
+      allowed-origins:
+        - "*"
+      connection-timeout: 30s
+      max-connections: 1000
+    redis:
+      pub-sub-channel-prefix: "messaging:"
+      connection-pool-size: 20
+      max-connection-pool-size: 50
+      connection-timeout: 5s
+      command-timeout: 3s
+      shutdown-timeout: 10s
+    executor:
+      core-pool-size: 10
+      max-pool-size: 50
+      queue-capacity: 1000
+      thread-name-prefix: "messaging-"
+      await-termination-seconds: 30
+    batching:
+      enabled: true
+      batch-size: 100
+      flush-interval: 100ms
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    export:
+      prometheus:
+        enabled: true
