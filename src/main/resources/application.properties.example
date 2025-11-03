@@ -1,0 +1,24 @@
+# SSE JWT Configuration Example
+# Copy this file to your Spring Boot application's application.properties
+
+# Enable JWT authentication
+sse.jwt.enabled=true
+
+# HMAC Secret (for HS256, HS384, HS512)
+# Must be at least 256 bits (32 characters) for HS256
+sse.jwt.secret=your-secret-key-must-be-at-least-256-bits-long-for-hs256
+
+# OR RSA Public Key (for RS256, RS384, RS512)
+# sse.jwt.public-key=-----BEGIN PUBLIC KEY-----\n...\n-----END PUBLIC KEY-----
+
+# JWT claim to extract user ID from (default: sub)
+sse.jwt.user-id-claim=sub
+
+# HTTP header containing JWT token (default: Authorization)
+sse.jwt.header-name=Authorization
+
+# Token prefix in header (default: "Bearer ")
+sse.jwt.header-prefix=Bearer 
+
+# Accepted JWT algorithms (empty = all accepted)
+sse.jwt.accepted-algorithms=HS256,HS384,HS512
