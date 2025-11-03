@@ -1,0 +1,51 @@
+{
+  "groups": [
+    {
+      "name": "sse.jwt",
+      "type": "com.example.sse.jwt.config.SseJwtProperties",
+      "sourceType": "com.example.sse.jwt.config.SseJwtProperties"
+    }
+  ],
+  "properties": [
+    {
+      "name": "sse.jwt.enabled",
+      "type": "java.lang.Boolean",
+      "description": "Enable or disable JWT authentication for SSE.",
+      "defaultValue": false
+    },
+    {
+      "name": "sse.jwt.secret",
+      "type": "java.lang.String",
+      "description": "Secret key for HMAC-based JWT validation (HS256, HS384, HS512)."
+    },
+    {
+      "name": "sse.jwt.public-key",
+      "type": "java.lang.String",
+      "description": "Public key for RSA-based JWT validation (RS256, RS384, RS512)."
+    },
+    {
+      "name": "sse.jwt.accepted-algorithms",
+      "type": "java.util.List",
+      "description": "List of accepted JWT algorithms. If empty, all algorithms are accepted.",
+      "defaultValue": []
+    },
+    {
+      "name": "sse.jwt.user-id-claim",
+      "type": "java.lang.String",
+      "description": "JWT claim name to extract user ID from.",
+      "defaultValue": "sub"
+    },
+    {
+      "name": "sse.jwt.header-name",
+      "type": "java.lang.String",
+      "description": "HTTP header name containing the JWT token.",
+      "defaultValue": "Authorization"
+    },
+    {
+      "name": "sse.jwt.header-prefix",
+      "type": "java.lang.String",
+      "description": "Prefix before the JWT token in the header (e.g., 'Bearer ').",
+      "defaultValue": "Bearer "
+    }
+  ]
+}
